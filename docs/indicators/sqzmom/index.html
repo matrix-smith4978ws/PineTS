@@ -120,19 +120,19 @@
             z-index: 1;
         }
 
-        table {
+        .code-table {
             width: 100%;
             table-layout: fixed;
             border-collapse: collapse;
         }
 
-        td {
+        .code-table td {
             vertical-align: top;
             padding: 0px;
         }
 
-        td:first-child,
-        td:last-child {
+        .code-table td:first-child,
+        .code-table td:last-child {
             max-width: 100%;
             width: 100%;
         }
@@ -164,7 +164,6 @@
         <div class="chart-container">
             <div id="main-chart"></div>
             <div id="indicator-chart"></div>
-            <div id="vertical-line"></div>
         </div>
         <p>Find more indicators by LazyBear <a
                 href="https://docs.google.com/document/d/15AGCufJZ8CIUvwFJ9W-IKns88gkWOKBCvByMEvm5MLo/edit?tab=t.0#heading=h.hxxxw8bfvb8j"
@@ -179,7 +178,7 @@
             you can barely tell the difference if you ignore JS variables declarations syntax (const/let/...etc)<br />
         </p>
         <div>
-            <table>
+            <table class="code-table">
                 <thead>
                     <tr>
                         <th>Pine Script v5 code</th>

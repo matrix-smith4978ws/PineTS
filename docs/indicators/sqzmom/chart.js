@@ -67,6 +67,7 @@ const chartOptions = {
     },
 };
 
+const charts = [];
 function createMainChart() {
     const mainChartContainer = document.getElementById('main-chart');
     // Create title container
@@ -97,6 +98,17 @@ function createMainChart() {
         wickDownColor: '#ef5350',
     });
 
+    // Add window resize handler
+    function handleResize() {
+        const width = mainChartContainer.clientWidth;
+        charts.forEach((chart) => {
+            chart.applyOptions({ width: width });
+        });
+    }
+
+    window.addEventListener('resize', handleResize);
+    charts.push(mainChart);
+
     return { mainChart, mainSeries };
 }
 
@@ -110,6 +122,7 @@ function createIndicatorChart() {
         width: mainChartContainer.clientWidth,
     });
 
+    charts.push(indicatorChart);
     return indicatorChart;
 }
 
